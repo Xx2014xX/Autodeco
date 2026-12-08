@@ -1,3 +1,4 @@
+
 #include "DecorPopup.hpp"
 
 #include <algorithm>
@@ -123,17 +124,13 @@ static void show(Result const& r) {
     Notification::create(r.message, r.ok ? NotificationIcon::Success : NotificationIcon::Error)->show();
 }
 
-void DecorPopup::onApply(CCObject*) { show(applyStyle(m_ui, m_opt)); }
-void DecorPopup::onClear(CCObject*) { show(clearStyle(m_ui)); }
+void DecorPopup::onApply(CCObject*) { ::show(applyStyle(m_ui, m_opt)); }
+void DecorPopup::onClear(CCObject*) { ::show(clearStyle(m_ui)); }
 void DecorPopup::onSaveDefaults(CCObject*) {
     saveDefaults(m_opt);
     Notification::create("Ajustes guardados como predeterminados", NotificationIcon::Success)->show();
 }
-void DecorPopup::onDump(CCObject*) {
-    auto out = dumpSelected(m_ui);
-    if (out.isOk()) {
-        Notification::create(out.unwrap(), NotificationIcon::Success)->show();
-    }
+void DecorPopup::onDump(CCObject*) { ::show(dumpSelected(m_ui)); }
     else {
         Notification::create(out.unwrapErr(), NotificationIcon::Error)->show();
     }
