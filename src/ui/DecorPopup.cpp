@@ -1,4 +1,5 @@
-#include "DecorPopup.hpp"
+
+zzzzzzzz#include "DecorPopup.hpp"
 
 #include <algorithm>
 #include <random>
@@ -129,4 +130,12 @@ void DecorPopup::onSaveDefaults(CCObject*) {
     saveDefaults(m_opt);
     Notification::create("Ajustes guardados como predeterminados", NotificationIcon::Success)->show();
 }
-void DecorPopup::onDump(CCObject*) { show(dumpSelected(m_ui)); }
+void DecorPopup::onDump(CCObject*) {
+    auto out = dumpSelected(m_ui);
+    if (out.isOk()) {
+        Notification::create(out.unwrap(), NotificationIcon::Success)->show();
+    }
+    else {
+        Notification::create(out.unwrapErr(), NotificationIcon::Error)->show();
+    }
+}
