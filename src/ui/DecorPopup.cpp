@@ -131,7 +131,3 @@ void DecorPopup::onSaveDefaults(CCObject*) {
     Notification::create("Ajustes guardados como predeterminados", NotificationIcon::Success)->show();
 }
 void DecorPopup::onDump(CCObject*) { ::show(dumpSelected(m_ui)); }
-    else {
-        Notification::create(out.unwrapErr(), NotificationIcon::Error)->show();
-    }
-}
