@@ -120,7 +120,7 @@ void DecorPopup::onDice(CCObject*) {
     refresh();
 }
 
-static void show(Result const& r) {
+static void show(autodeco::Result const& r) {
     Notification::create(r.message, r.ok ? NotificationIcon::Success : NotificationIcon::Error)->show();
 }
 
