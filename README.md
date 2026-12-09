@@ -22,3 +22,6 @@ El workflow compila, empaqueta y adjunta el .geode a un Release.
 1. Aplica el estilo, juega el nivel completo en el editor y comprueba que todo es atravesable.
 2. Usa "Log obj." sobre un trigger puesto a mano y compara sus keys con src/core/NativeIds.hpp (marcadas [VERIFY]).
 3. Reaplicar siempre limpia lo anterior; "Limpiar" elimina solo lo creado por el mod.
+
+
+(Aviso rapido este mod todavia esta en alpha y las decoraciones no se ven muy bien aparte tampoco estan bien colocados los triggers lo que significa que al inicio del nivel se vera el layout por ahora no te decora el nivel solo sino que solo es una pequeña ayuda util)
